@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VNU-IS | ISNOW Christmas Gala 2025 - Guest Check-in</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root{
+      --vnu-red:#8B1538;
+      --vnu-gold:#D4AF37;
+      --vnu-dark:#1a3a5c;
+      --card-radius:22px;
+      --shadow:0 20px 70px rgba(0,0,0,0.45);
+      --muted:#6b7280;
+      --border:#e5e7eb;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: url('https://i.imgur.com/6JZq9Xh.jpeg') center/cover no-repeat fixed;
+      min-height:100vh;
+      color:#111827;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:
+        radial-gradient(900px 700px at 15% 20%, rgba(212,175,55,0.18), transparent 55%),
+        radial-gradient(900px 700px at 80% 25%, rgba(139,21,56,0.22), transparent 60%),
+        radial-gradient(900px 700px at 60% 85%, rgba(26,58,92,0.20), transparent 55%),
+        linear-gradient(135deg, rgba(0,0,0,0.10), rgba(0,0,0,0.35));
+      backdrop-filter: blur(2px);
+      z-index:0;
+    }
+    body::after{
+      content:"";
+      position:fixed; inset:-20%;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,0.25) 0 1px, transparent 2px),
+        radial-gradient(circle at 28% 62%, rgba(255,255,255,0.20) 0 1px, transparent 2px),
+        radial-gradient(circle at 55% 30%, rgba(255,255,255,0.22) 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 70%, rgba(255,255,255,0.18) 0 1px, transparent 2px),
+        radial-gradient(circle at 90% 20%, rgba(255,255,255,0.16) 0 1px, transparent 2px);
+      opacity:0.55;
+      animation: twinkle 7s ease-in-out infinite;
+      z-index:0;
+      pointer-events:none;
+    }
+    @keyframes twinkle{
+      0%,100%{ transform: translate3d(0,0,0) scale(1); opacity:.40; }
+      50%{ transform: translate3d(-1.5%,1%,0) scale(1.02); opacity:.75; }
+    }
+
+    .snowflake{
+      position:fixed; top:-24px;
+      font-size:18px;
+      animation: fall linear infinite;
+      pointer-events:none;
+      z-index:1;
+      filter: drop-shadow(0 2px 10px rgba(0,0,0,0.25));
+      user-select:none;
+    }
+    @keyframes fall{ to{ transform: translateY(112vh) rotate(360deg); } }
+
+    .bokeh{
+      position:fixed;
+      width:14px;height:14px;
+      border-radius:50%;
+      background: rgba(255,255,255,0.25);
+      opacity:0.35;
+      z-index:1;
+      animation: bokehMove linear infinite;
+      pointer-events:none;
+    }
+    @keyframes bokehMove{
+      from{ transform: translateY(110vh) translateX(0) scale(0.9); opacity:0; }
+      10%{ opacity:0.35; }
+      to{ transform: translateY(-20vh) translateX(40px) scale(1.2); opacity:0; }
+    }
+
+    /* Header */
+    .header{
+      position:fixed; top:0; left:0; right:0;
+      padding:16px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:10;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.32), transparent);
+      backdrop-filter: blur(10px);
+    }
+    .header-inner{
+      width:min(1020px, 100%);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:10px 14px;
+      border-radius:18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+    }
+    .header-left{
+      display:flex; align-items:center; gap:12px;
+      min-width: 260px;
+    }
+    .brand-logo{
+      height:48px; width:auto; display:block;
+      filter: drop-shadow(0 3px 14px rgba(0,0,0,0.35));
+    }
+    .header-title{
+      color:white; line-height:1.2;
+      text-align:center;
+    }
+    .header-title .main{
+      font-weight:900; font-size:14px; letter-spacing:.5px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+    .header-title .sub{
+      font-size:12px; opacity:.92;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .header-lucky{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius:16px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+    .header-lucky .label{
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      opacity:.95;
+    }
+    .header-lucky .value{
+      font-size:18px;
+      font-weight:1000;
+      letter-spacing:1px;
+      padding:6px 10px;
+      border-radius:12px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.95), rgba(139,21,56,0.85));
+      box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+      min-width:64px;
+      text-align:center;
+    }
+    .value.pulse{ animation: pulseLucky 1.2s ease-in-out 2; }
+    @keyframes pulseLucky{
+      0%,100%{ transform: scale(1); filter: brightness(1); }
+      50%{ transform: scale(1.08); filter: brightness(1.15); }
+    }
+
+    .main-container{
+      min-height:100vh;
+      display:flex; align-items:center; justify-content:center;
+      padding:118px 16px 40px;
+      position:relative; z-index:2;
+    }
+
+    .card-base{
+      width:100%;
+      max-width:720px;
+      background: rgba(255,255,255,0.98);
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow), 0 0 120px rgba(212,175,55,0.18), inset 0 1px 0 rgba(255,255,255,0.95);
+      padding:40px;
+      text-align:center;
+      border: 1px solid rgba(255,255,255,0.55);
+      position:relative;
+      overflow:hidden;
+      animation: fadeIn .65s ease-out;
+    }
+    .card-base::before{
+      content:"";
+      position:absolute;
+      inset:-50%;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(212,175,55,0.18), transparent 40%),
+        radial-gradient(circle at 70% 80%, rgba(139,21,56,0.12), transparent 42%),
+        radial-gradient(circle at 35% 75%, rgba(59,130,246,0.10), transparent 45%);
+      transform: rotate(8deg);
+      z-index:0;
+      animation: floatBg 9s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes floatBg{
+      0%,100%{ transform: rotate(8deg) translate3d(0,0,0); opacity:0.9; }
+      50%{ transform: rotate(8deg) translate3d(-1.2%,1.2%,0); opacity:1; }
+    }
+    @keyframes fadeIn{
+      from{ opacity:0; transform: translateY(18px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    h2{
+      color: var(--vnu-dark);
+      margin-bottom: 12px;
+      font-size: 30px;
+      font-weight: 1000;
+      position:relative;
+      z-index:1;
+      letter-spacing:.2px;
+    }
+    .lead{
+      color: var(--muted);
+      margin: 12px auto 26px;
+      line-height: 1.65;
+      max-width: 580px;
+      font-size: 15.5px;
+      position:relative;
+      z-index:1;
+    }
+
+    .badge{
+      display:inline-flex; gap:10px;
+      align-items:center; justify-content:center;
+      font-weight:900;
+      color:var(--vnu-red);
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border: 2px solid #fed7aa;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(212,175,55,0.22);
+      position:relative;
+      z-index:1;
+      animation: badgeGlow 2.8s ease-in-out infinite;
+    }
+    @keyframes badgeGlow{
+      0%,100%{ transform: scale(1); }
+      50%{ transform: scale(1.03); }
+    }
+
+    .logo-big{
+      height:120px;
+      margin:0 auto 18px;
+      display:block;
+      filter: drop-shadow(0 8px 26px rgba(0,0,0,0.28));
+      position:relative;
+      z-index:1;
+      animation: logoFloat 3.2s ease-in-out infinite;
+    }
+    @keyframes logoFloat{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-10px); }
+    }
+
+    .form{
+      text-align:left;
+      display:grid;
+      gap:16px;
+      position:relative;
+      z-index:1;
+    }
+    label{
+      font-weight:800;
+      font-size:13.5px;
+      color:#374151;
+      margin-bottom:7px;
+      display:block;
+    }
+    input{
+      width:100%;
+      padding:13px 14px;
+      border:2px solid var(--border);
+      border-radius:12px;
+      font-size:15px;
+      outline:none;
+      background:#fff;
+      transition: .2s;
+    }
+    input:focus{
+      border-color: rgba(139,21,56,0.55);
+      box-shadow: 0 0 0 4px rgba(139,21,56,0.10);
+    }
+    .row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width:560px){
+      .row{ grid-template-columns:1fr; }
+      .card-base{ padding:30px; }
+      .header-left{ min-width:unset; }
+    }
+
+    .btn{
+      border:none;
+      border-radius:12px;
+      padding:14px 18px;
+      font-weight:900;
+      cursor:pointer;
+      letter-spacing:.7px;
+      text-transform:uppercase;
+      font-size:12.5px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      white-space:nowrap;
+      transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+      user-select:none;
+    }
+    .btn[disabled]{ opacity:.7; cursor:not-allowed; transform:none!important; }
+
+    .btn-primary{
+      background: linear-gradient(135deg, var(--vnu-gold), #b8952d);
+      color:white;
+      width:100%;
+      box-shadow: 0 10px 26px rgba(212,175,55,0.28);
+    }
+    .btn-primary:hover{
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 34px rgba(212,175,55,0.35);
+    }
+    .btn-secondary{
+      background:#f3f4f6;
+      color:#111827;
+      border:2px solid #e5e7eb;
+      width:100%;
+    }
+    .btn-secondary:hover{
+      transform: translateY(-2px);
+      filter: brightness(0.98);
+    }
+
+    /* Result card “frame đẹp” */
+    .xmas-card{
+      border: 12px solid rgba(212,175,55,0.98);
+      text-align:left;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.45), 0 0 120px rgba(212,175,55,0.18);
+    }
+
+    /* Frame wrapper for screenshot */
+    .shot-frame{
+      border-radius:18px;
+      padding:18px;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(212,175,55,.18), transparent 60%),
+        radial-gradient(900px 600px at 90% 0%, rgba(139,21,56,.16), transparent 60%),
+        linear-gradient(135deg, rgba(0,0,0,.06), rgba(0,0,0,.02));
+      border: 2px solid rgba(212,175,55,.55);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+    }
+    .shot-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .shot-head .left{
+      display:flex; align-items:center; gap:10px;
+    }
+    .shot-logo{
+      height:46px; width:auto;
+      filter: drop-shadow(0 6px 16px rgba(0,0,0,.22));
+    }
+    .shot-title{
+      line-height:1.15;
+    }
+    .shot-title .t1{
+      font-weight:1000;
+      color:var(--vnu-dark);
+      letter-spacing:.3px;
+    }
+    .shot-title .t2{
+      color:#6b7280;
+      font-size:12.5px;
+      margin-top:2px;
+    }
+    .shot-lucky{
+      padding:10px 12px;
+      border-radius:14px;
+      background: linear-gradient(135deg, rgba(212,175,55,.95), rgba(139,21,56,.85));
+      color:white;
+      font-weight:1000;
+      letter-spacing:1px;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.18);
+      min-width:110px;
+      text-align:center;
+    }
+
+    .result-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      font-size:14px;
+      color:#111827;
+      margin-top:10px;
+    }
+    .result-item{
+      padding:12px 12px;
+      border:1px solid rgba(0,0,0,0.06);
+      border-radius:12px;
+      background: rgba(255,247,237,0.78);
+    }
+    .result-item b{
+      color: var(--vnu-dark);
+      display:block;
+      margin-bottom:4px;
+      font-size:12px;
+      letter-spacing:.4px;
+      text-transform:uppercase;
+    }
+
+    .card-actions{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+    }
+    .card-actions .btn{ flex:1; }
+
+    .hidden{ display:none!important; }
+
+    .toast{
+      position:fixed;
+      top:104px;
+      left:50%;
+      transform: translateX(-50%);
+      color:white;
+      padding:14px 22px;
+      border-radius:12px;
+      font-weight:1000;
+      font-size:13px;
+      z-index:9999;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.25);
+      animation: toastIn .25s ease-out;
+      white-space: pre-line;
+    }
+    @keyframes toastIn{
+      from{ opacity:0; transform: translateX(-50%) translateY(-10px); }
+      to{ opacity:1; transform: translateX(-50%) translateY(0); }
+    }
+    .toast.info{ background:linear-gradient(135deg,#3b82f6,#2563eb); }
+    .toast.warn{ background:linear-gradient(135deg,#f59e0b,#d97706); }
+    .toast.ok{ background:linear-gradient(135deg,#10b981,#059669); }
+
+    .confetti{
+      position:fixed;
+      top:-10px;
+      width:10px;
+      height:16px;
+      border-radius:3px;
+      opacity:0.9;
+      z-index:9998;
+      pointer-events:none;
+      animation: confettiFall linear forwards;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.15));
+    }
+    @keyframes confettiFall{
+      to{ transform: translateY(110vh) rotate(720deg); opacity:0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <img id="brandLogo"
+          src="https://www.is.vnu.edu.vn/wp-content/uploads/2022/04/icon_negative_yellow_text-08-539x600.png"
+          alt="VNU-IS Logo"
+          class="brand-logo"
+          crossorigin="anonymous"
+        />
+        <div class="header-lucky" title="Lucky number for mini game">
+          <div class="label">🎟 Lucky #</div>
+          <div class="value" id="headerLucky">--</div>
+        </div>
+      </div>
+
+      <div class="header-title">
+        <div class="main">VNU-IS | ISNOW Christmas Gala 2025</div>
+        <div class="sub">Guest Check-in • Invitation Card • Mini Game Lucky Draw</div>
+      </div>
+
+      <div style="min-width:260px;"></div>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <!-- Welcome -->
+    <div id="welcomeScreen" class="card-base">
+      <div class="badge">🎄 Welcome • Check-in Required • Good Luck! ✨</div>
+      <img id="bigLogo"
+        src="https://www.is.vnu.edu.vn/wp-content/uploads/2022/04/icon_negative_yellow_text-08-539x600.png"
+        alt="Logo"
+        class="logo-big"
+        crossorigin="anonymous"
+      />
+      <h2 style="color: var(--vnu-red);">Christmas Gala 2025</h2>
+      <p class="lead">
+        Please check in to generate your invitation card.
+        After successful check-in, you will receive a <b>Lucky Number</b> for the mini game lucky draw.
+      </p>
+      <button class="btn btn-primary" onclick="navigateTo('formScreen')">✨ Begin Check-in ✨</button>
+    </div>
+
+    <!-- Form -->
+    <div id="formScreen" class="card-base hidden">
+      <h2>Guest Registration</h2>
+      <p class="lead">
+        Please enter your details accurately. Your information will be submitted to Google Sheets instantly.
+        <b>Each email can check in only once.</b>
+      </p>
+
+      <form id="checkinForm" class="form" onsubmit="handleCheckin(event)">
+        <div>
+          <label for="email">Email (required)</label>
+          <input type="email" id="email" placeholder="guest@example.com" required />
+        </div>
+
+        <div>
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" placeholder="Nguyen Van A" required />
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="classname">Class / Department</label>
+            <input type="text" id="classname" placeholder="MIS K24" required />
+          </div>
+
+          <div>
+            <label for="country">Nationality</label>
+            <input type="text" id="country" placeholder="Vietnam" required />
+          </div>
+        </div>
+
+        <button id="submitBtn" type="submit" class="btn btn-primary">🎉 Check-in & Get Lucky Number 🎉</button>
+        <button type="button" class="btn btn-secondary" onclick="navigateTo('welcomeScreen')">← Back</button>
+      </form>
+    </div>
+
+    <!-- Card -->
+    <div id="cardScreen" class="card-base xmas-card hidden">
+      <!-- ✅ This wrapper is what we screenshot -->
+      <div id="shotArea" class="shot-frame">
+        <div class="shot-head">
+          <div class="left">
+            <img id="shotLogo"
+              class="shot-logo"
+              src="https://www.is.vnu.edu.vn/wp-content/uploads/2022/04/icon_negative_yellow_text-08-539x600.png"
+              alt="Logo"
+              crossorigin="anonymous"
+            />
+            <div class="shot-title">
+              <div class="t1">ISNOW Christmas Gala 2025</div>
+              <div class="t2">Invitation Card • Guest Check-in</div>
+            </div>
+          </div>
+          <div class="shot-lucky" id="shotLucky">LUCKY # ---</div>
+        </div>
+
+        <div id="cardContent" style="position:relative;z-index:1;">
+          <h2 style="color: var(--vnu-red); margin-bottom:8px;">Merry Christmas! 🎄</h2>
+          <p class="lead" id="cardMessage"></p>
+
+          <div class="result-grid">
+            <div class="result-item"><b>Guest</b><span id="resName"></span></div>
+            <div class="result-item"><b>Class</b><span id="resClass"></span></div>
+            <div class="result-item"><b>Nationality</b><span id="resCountry"></span></div>
+            <div class="result-item"><b>Check-in Time</b><span id="resTime"></span></div>
+            <div class="result-item"><b>Email</b><span id="resEmail"></span></div>
+            <div class="result-item"><b>Lucky Number</b><span id="resLucky" style="font-weight:1000;font-size:18px;"></span></div>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn btn-primary" type="button" onclick="saveAsPicture()">💾 Save Picture</button>
+            <button class="btn btn-secondary" type="button" onclick="doneAndReset()">✓ Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ✅ dán đúng link /exec của Web App
+    const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyxU7VNFrSOmAokSRMPREJnA1qOfq0Z-U8JAQ-5ML4sqPg1vzFjBXMYbqhJ5Spo1S3zYQ/exec";
+
+    // ---- Logo fallback (tránh mất logo) ----
+    const LOGO_PRIMARY  = "https://www.is.vnu.edu.vn/wp-content/uploads/2022/04/icon_negative_yellow_text-08-539x600.png";
+    const LOGO_FALLBACK = "https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo-VNU.png";
+
+    ["brandLogo","bigLogo","shotLogo"].forEach(id=>{
+      const img = document.getElementById(id);
+      img.src = LOGO_PRIMARY;
+      img.crossOrigin = "anonymous";
+      img.onerror = ()=> { img.src = LOGO_FALLBACK; };
+    });
+
+    // --- Christmas scene (snow + bokeh) ---
+    (function createSnow(){
+      const emojis = ["❄️","❄️","⛄","🎄","🎅","🦌","🔔","⭐","🎁"];
+      const count = 42;
+      for(let i=0;i<count;i++){
+        const s = document.createElement("div");
+        s.className = "snowflake";
+        s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        s.style.left = (Math.random()*100) + "vw";
+        s.style.animationDuration = (Math.random()*5 + 6) + "s";
+        s.style.opacity = (Math.random()*0.65 + 0.25).toFixed(2);
+        s.style.fontSize = (Math.random()*14 + 14) + "px";
+        s.style.animationDelay = (Math.random()*6) + "s";
+        document.body.appendChild(s);
+      }
+    })();
+
+    (function createBokeh(){
+      const count = 18;
+      for(let i=0;i<count;i++){
+        const b = document.createElement("div");
+        b.className = "bokeh";
+        b.style.left = (Math.random()*100) + "vw";
+        b.style.bottom = (-20 - Math.random()*60) + "vh";
+        b.style.width = b.style.height = (Math.random()*12 + 8) + "px";
+        b.style.opacity = (Math.random()*0.25 + 0.12).toFixed(2);
+        b.style.animationDuration = (Math.random()*10 + 12) + "s";
+        b.style.animationDelay = (Math.random()*7) + "s";
+        document.body.appendChild(b);
+      }
+    })();
+
+    // --- UI helpers ---
+    function navigateTo(screenId){
+      document.querySelectorAll(".card-base").forEach(s=>s.classList.add("hidden"));
+      document.getElementById(screenId).classList.remove("hidden");
+      if(screenId==="formScreen") document.getElementById("email").focus();
+    }
+
+    function doneAndReset(){
+      navigateTo("welcomeScreen");
+      setTimeout(()=> setHeaderLucky("--", false), 1200);
+    }
+
+    function toast(message, type="info", ms=2800){
+      const n = document.createElement("div");
+      n.className = `toast ${type}`;
+      n.textContent = message;
+      document.body.appendChild(n);
+      setTimeout(()=> n.remove(), ms);
+    }
+
+    function setHeaderLucky(val, animate=true){
+      const el = document.getElementById("headerLucky");
+      el.textContent = val;
+      el.classList.remove("pulse");
+      if(animate){ void el.offsetWidth; el.classList.add("pulse"); }
+    }
+
+    function setSubmitting(isSubmitting){
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = isSubmitting;
+      btn.textContent = isSubmitting ? "⏳ Submitting..." : "🎉 Check-in & Get Lucky Number 🎉";
+    }
+
+    // Confetti burst (lightweight)
+    function confettiBurst(){
+      const pieces = 40;
+      const colors = [
+        "rgba(212,175,55,0.95)",
+        "rgba(139,21,56,0.92)",
+        "rgba(59,130,246,0.90)",
+        "rgba(16,185,129,0.88)",
+        "rgba(255,255,255,0.90)"
+      ];
+      for(let i=0;i<pieces;i++){
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = (Math.random()*100) + "vw";
+        c.style.background = colors[Math.floor(Math.random()*colors.length)];
+        c.style.width = (Math.random()*8 + 6) + "px";
+        c.style.height = (Math.random()*14 + 10) + "px";
+        c.style.animationDuration = (Math.random()*1.6 + 1.9) + "s";
+        document.body.appendChild(c);
+        setTimeout(()=> c.remove(), 3500);
+      }
+    }
+
+    // ---- Local lock (frontend) để 1 người không spam ngay trên máy ----
+    function getLocalMap(){
+      try { return JSON.parse(localStorage.getItem("ISNOW_CHECKIN") || "{}"); }
+      catch { return {}; }
+    }
+    function setLocalMap(map){
+      localStorage.setItem("ISNOW_CHECKIN", JSON.stringify(map));
+    }
+
+    // --- Send to Apps Script (server sẽ trả luckynumber) ---
+    async function sendToSheet(guest){
+      const params = new URLSearchParams();
+      params.append("email", guest.email);
+      params.append("fullname", guest.name);
+      params.append("classname", guest.className);
+      params.append("country", guest.country);
+      params.append("time", guest.time);
+
+      const controller = new AbortController();
+      const t = setTimeout(()=>controller.abort(), 12000);
+
+      let res, text;
+      try{
+        res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: params.toString(),
+          signal: controller.signal
+        });
+        text = await res.text();
+      } finally {
+        clearTimeout(t);
+      }
+
+      let data = null;
+      try{ data = JSON.parse(text); } catch(_) {}
+
+      if(!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0,180)}`);
+      if(!data) throw new Error("Server did not return JSON. Check Apps Script deploy /exec + access Anyone.");
+      if(!data.ok) throw new Error(data.error || "Submit failed.");
+      return data; // {ok:true, already, luckynumber, time}
+    }
+
+    // --- Check-in ---
+    async function handleCheckin(e){
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const name  = document.getElementById("fullname").value.trim();
+      const cls   = document.getElementById("classname").value.trim();
+      const ctry  = document.getElementById("country").value.trim();
+
+      if(!email || !name || !cls || !ctry){
+        toast("⚠️ Please fill in all required fields.", "warn", 2600);
+        return;
+      }
+
+      // local anti-spam
+      const map = getLocalMap();
+      if(map[email]?.luckynumber){
+        // đã checkin trên máy này → show lại card luôn
+        renderCard({
+          email, name, className: cls, country: ctry,
+          time: map[email].time || new Date().toLocaleString("en-GB"),
+          luckyNumber: map[email].luckynumber,
+          already: true
+        });
+        toast("ℹ️ This email already checked in on this device.", "info", 2600);
+        return;
+      }
+
+      const guest = {
+        email,
+        name,
+        className: cls,
+        country: ctry,
+        time: new Date().toLocaleString("en-GB")
+      };
+
+      setSubmitting(true);
+      toast("Processing check-in...", "info", 1800);
+
+      let resp;
+      try{
+        resp = await sendToSheet(guest); // server assigns/returns luckynumber
+      }catch(err){
+        console.error(err);
+        toast("⚠️ " + err.message, "warn", 4200);
+        setSubmitting(false);
+        return;
+      }
+
+      const lucky = resp.luckynumber || "---";
+      const time  = resp.time || guest.time;
+
+      // save local
+      map[email] = { luckynumber: lucky, time };
+      setLocalMap(map);
+
+      renderCard({
+        email: guest.email,
+        name: guest.name,
+        className: guest.className,
+        country: guest.country,
+        time,
+        luckyNumber: lucky,
+        already: !!resp.already
+      });
+
+      document.getElementById("checkinForm").reset();
+      setSubmitting(false);
+    }
+
+    function renderCard(payload){
+      // Update header lucky
+      setHeaderLucky(payload.luckyNumber, true);
+
+      // Confetti (chỉ bắn nếu check-in mới; nếu already thì nhẹ nhàng hơn)
+      if(!payload.already) confettiBurst();
+
+      // fill result
+      document.getElementById("resEmail").innerText = payload.email;
+      document.getElementById("resName").innerText = payload.name;
+      document.getElementById("resClass").innerText = payload.className;
+      document.getElementById("resCountry").innerText = payload.country;
+      document.getElementById("resTime").innerText = payload.time;
+      document.getElementById("resLucky").innerText = payload.luckyNumber;
+
+      document.getElementById("shotLucky").innerText = `LUCKY # ${payload.luckyNumber}`;
+
+      const greetings = [
+        `Dear ${payload.name}, welcome to the ISNOW Christmas Gala 2025! Wishing you a joyful evening and great luck in the lucky draw. 🎄`,
+        `Hello ${payload.name}! Thank you for joining us tonight. Enjoy the gala, mini games, and good luck! ✨`,
+        `Welcome, ${payload.name}! We’re delighted to have you with us. Merry Christmas and have an amazing time! 🎅`,
+        `Hi ${payload.name}! Your lucky number is ready—enjoy the celebration and good luck in the prize draw! 🎁`,
+        `Dear ${payload.name}, may your night be filled with laughter, friendship, and festive magic. Good luck! 🔔`
+      ];
+      document.getElementById("cardMessage").innerText =
+        payload.already
+          ? `This email has already checked in. Your lucky number remains: ${payload.luckyNumber}. 🎟️`
+          : greetings[Math.floor(Math.random() * greetings.length)];
+
+      navigateTo("cardScreen");
+      toast(payload.already ? "ℹ️ Already checked in — showing your existing lucky number." : "✓ Saved to Google Sheet!", payload.already ? "info" : "ok", 2600);
+    }
+
+    // --- Save as picture (with frame) ---
+    async function saveAsPicture(){
+      const area = document.getElementById("shotArea");
+      try{
+        const canvas = await html2canvas(area, {
+          backgroundColor:"#ffffff",
+          scale: 2,
+          useCORS: true,
+          logging: false
+        });
+        canvas.toBlob(function(blob){
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `ISNOW_INVITATION_${Date.now()}.png`;
+          a.click();
+          URL.revokeObjectURL(url);
+          toast("✓ Card saved as picture!", "ok", 2200);
+        }, "image/png");
+      }catch(err){
+        console.error(err);
+        toast("⚠️ Unable to save picture (logo CORS may block). Try replacing logo link with a hosted PNG you control.", "warn", 4200);
+      }
+    }
+  </script>
+</body>
+</html>
